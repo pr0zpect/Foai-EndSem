@@ -37,15 +37,15 @@ export default function ISSStats() {
 
   return (
     <div className="space-y-6">
-      {/* Nearest Place Banner - Small & Clean */}
-      <div className="bg-white/10 dark:bg-slate-900/50 backdrop-blur-md rounded-2xl p-4 border border-white/10">
-        <p className="text-[10px] font-black uppercase tracking-widest opacity-50 mb-1">Nearest Mission Location</p>
-        <p className="text-sm font-bold truncate">
+      {/* Nearest Place Banner */}
+      <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 transition-colors">
+        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Nearest Mission Location</p>
+        <p className="text-sm font-bold truncate text-slate-900 dark:text-white">
           {nearestPlace || 'Detecting Orbital Sector...'}
         </p>
       </div>
 
-      {/* Stats Grid - 2x2 for Perfect Alignment */}
+      {/* Stats Grid */}
       <div className="grid grid-cols-2 gap-4">
         {stats.map((stat, idx) => (
           <motion.div 
@@ -53,15 +53,15 @@ export default function ISSStats() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1 }}
-            className="bg-white/5 dark:bg-slate-100/50 rounded-2xl p-4 border border-white/5 dark:border-slate-200 flex flex-col gap-2"
+            className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 transition-colors flex flex-col gap-2"
           >
             <div className={`flex items-center gap-2 ${stat.color}`}>
               {stat.icon}
               <span className="text-[9px] font-black uppercase tracking-widest opacity-80">{stat.label}</span>
             </div>
             <div className="flex items-baseline gap-1">
-              <span className="text-xl font-black tabular-nums">{stat.value}</span>
-              {stat.unit && <span className="text-[9px] font-bold opacity-40 uppercase">{stat.unit}</span>}
+              <span className="text-xl font-black tabular-nums text-slate-900 dark:text-white">{stat.value}</span>
+              {stat.unit && <span className="text-[9px] font-bold text-slate-400 uppercase">{stat.unit}</span>}
             </div>
           </motion.div>
         ))}

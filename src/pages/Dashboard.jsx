@@ -45,9 +45,9 @@ export default function Dashboard() {
         {/* RIGHT COLUMN - Metrics Sidebar */}
         <div className="xl:col-span-4 space-y-6">
           
-          {/* Live Telemetry Stats Card */}
-          <div className="bg-slate-900 dark:bg-white p-8 rounded-[2.5rem] text-white dark:text-slate-900 shadow-2xl">
-            <h3 className="text-xs font-black uppercase tracking-[0.2em] mb-6 opacity-60">Live Telemetry</h3>
+          {/* Live Telemetry Stats Card - THEME FIXED */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-[2.5rem] shadow-sm">
+            <h3 className="text-xs font-black uppercase tracking-[0.2em] mb-6 text-slate-400">Live Telemetry</h3>
             <ISSStats />
           </div>
 

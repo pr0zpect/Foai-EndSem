@@ -71,10 +71,10 @@ export default function NewsGrid() {
           <select 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="flex-grow md:flex-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl px-8 py-5 text-sm font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-mission-red/5 shadow-sm"
+            className="flex-grow md:flex-none bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-3xl px-8 py-5 text-[10px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 focus:outline-none focus:ring-4 focus:ring-mission-red/5 focus:border-mission-red transition-all shadow-sm appearance-none cursor-pointer"
           >
-            <option value="date">Latest First</option>
-            <option value="source">By Source</option>
+            <option value="date" className="bg-white dark:bg-slate-900">Latest First</option>
+            <option value="source" className="bg-white dark:bg-slate-900">By Source</option>
           </select>
           
           <button 

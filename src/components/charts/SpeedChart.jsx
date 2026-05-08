@@ -1,66 +1,56 @@
 import React from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import useStore from '../../context/useStore';
 
 export default function SpeedChart() {
   const { speedHistory, darkMode } = useStore();
 
-  const CustomTooltip = ({ active, payload, label }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white dark:bg-slate-900 p-4 border border-mission-red rounded-2xl shadow-elevated">
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-1 uppercase tracking-widest">{label}</p>
-          <p className="text-base font-black text-mission-red">{payload[0].value.toLocaleString()} km/h</p>
-        </div>
-      );
-    }
-    return null;
-  };
-
-  const gridColor = darkMode ? '#1e293b' : '#f1f5f9';
   const textColor = darkMode ? '#94a3b8' : '#64748b';
+  const gridColor = darkMode ? 'rgba(148, 163, 184, 0.1)' : 'rgba(100, 116, 139, 0.1)';
 
   return (
-    <div className="h-[400px] w-full">
+    <div className="w-full h-full min-h-[250px] pt-4 pr-4">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={speedHistory} margin={{ top: 20, right: 20, left: 0, bottom: 60 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={true} />
+        <LineChart data={speedHistory} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
           <XAxis 
             dataKey="time" 
-            angle={-45} 
-            textAnchor="end" 
-            interval={2}
-            tick={{ fontSize: 10, fill: textColor, fontWeight: 700 }}
-            height={80}
-            stroke={gridColor}
+            stroke={textColor} 
+            fontSize={9} 
+            tickLine={false} 
+            axisLine={false}
+            dy={10}
+            angle={-45}
+            textAnchor="end"
           />
           <YAxis 
-            domain={['dataMin - 100', 'dataMax + 100']} 
-            tick={{ fontSize: 10, fill: textColor, fontWeight: 700 }}
-            width={60}
+            stroke={textColor} 
+            fontSize={9} 
+            tickLine={false} 
             axisLine={false}
-            tickLine={false}
+            domain={['dataMin - 100', 'dataMax + 100']}
           />
-          <Tooltip content={<CustomTooltip />} />
-          <Legend 
-            verticalAlign="top" 
-            align="right" 
-            wrapperStyle={{ top: -20, right: 0 }}
-            formatter={() => (
-              <span className="px-4 py-1.5 border-2 border-mission-red text-mission-red text-[11px] font-black rounded-full uppercase tracking-widest bg-white dark:bg-slate-900 shadow-sm">
-                ISS Velocity Trend
-              </span>
-            )}
-            iconType="none"
+          <Tooltip
+            contentStyle={{
+              backgroundColor: darkMode ? '#1e293b' : '#ffffff',
+              border: 'none',
+              borderRadius: '12px',
+              boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+              fontSize: '10px',
+              fontWeight: 'bold',
+              color: darkMode ? '#ffffff' : '#0f172a'
+            }}
+            itemStyle={{ color: '#d9534f' }}
+            cursor={{ stroke: '#d9534f', strokeWidth: 1, strokeDasharray: '5 5' }}
           />
           <Line 
             type="monotone" 
             dataKey="speed" 
             stroke="#d9534f" 
-            strokeWidth={3}
-            dot={false}
-            activeDot={{ r: 6, fill: '#d9534f', stroke: '#fff', strokeWidth: 3 }}
-            animationDuration={2000}
+            strokeWidth={3} 
+            dot={{ r: 3, fill: '#d9534f', strokeWidth: 2, stroke: '#fff' }}
+            activeDot={{ r: 6, strokeWidth: 0 }}
+            animationDuration={1500}
           />
         </LineChart>
       </ResponsiveContainer>
