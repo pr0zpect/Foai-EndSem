@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-mission-bg text-slate-900 font-sans transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold tracking-tight text-slate-900 dark:text-white;
+  }
+}
+
+@layer components {
+  .mission-card {
+    @apply bg-white dark:bg-slate-900 border border-mission-border dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden;
+  }
+
+  .stat-box {
+    @apply bg-white dark:bg-slate-800 border border-mission-border dark:border-slate-700 rounded-2xl p-6 shadow-sm;
+  }
+
+  .btn-mission {
+    @apply px-6 py-2 bg-white dark:bg-slate-800 border border-mission-border dark:border-slate-700 rounded-full font-bold text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 shadow-sm text-slate-900 dark:text-white;
+  }
+}
+
+::selection {
+  background-color: #d9534f;
+  color: white;
+}
+
+/* Leaflet Customizations */
+.leaflet-container {
+  @apply rounded-2xl border border-mission-border dark:border-slate-800 !important;
+}
